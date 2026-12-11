@@ -16,7 +16,7 @@ render_table_info_imaging("atlas == 'Behavior'")
 
 <!-- [Download table as a pdf](../../assets/files/documentation/imaging/6_1_mr_tfmri_beh.pdf){style="display: block; text-align: right; margin-top: 4px;"} -->
 
-The above table lists instruments with summary scores for participants' behavioral performance in the different task-based fMRI paradigms. Besides these curated tabulated data, users can also download the raw (trial-level) behavioral data that the summary scores are computed from (see [Trial Level Behavioral Performance Data Documentation](type_trial.qmd)). The tasks and stimuli listed in this document are also available at <https://abcdstudy.org/scientists/abcd-fmri-tasks-and-tools>. The behavioral performance review is part of the ABCD Study QC procedures and imaging inclusion criteria. For additional information please refer to the [MRI Quality Control & Recommended Image Inclusion Criteria](type_qc.qmd) release note.
+The above table lists instruments with summary scores for participants' behavioral performance in the different task-based fMRI paradigms. Besides these curated tabulated data, users can also download the raw (trial-level) behavioral data. The tasks and stimuli are available at <https://abcdstudy.org/scientists/abcd-fmri-tasks-and-tools>. The behavioral performance review is part of the ABCD Study QC procedures and imaging inclusion criteria. For additional information please refer to the [MRI Quality Control & Recommended Image Inclusion Criteria](type_qc.qmd) release note.
 
 ::: {#use-taskfMRI .callout-important title="Responsible use consideration: Performance" collapse="true"}
 

@@ -107,17 +107,19 @@ table_header <- function(
     table = NULL,
     tabulated = TRUE,
     file_based = FALSE,
-    concatenated = FALSE
+    concatenated = FALSE,
+    events = !grepl("release_notes", getwd())
 ) {
   left_html <- ""
 
   if (!is.null(table)) {
     chk::chk_string(table)
     path <- stringr::str_extract(getwd(), ".*?/content")
-    data <- readr::read_csv(
+    table_info <- readr::read_csv(
       paste0(path, "/assets/tbl/documentation/table_info.csv"),
       show_col_types = FALSE
-    ) |>
+    )
+    data <- table_info |>
       filter(table_name == table)
 
     if (nrow(data) == 0) {
@@ -170,11 +172,20 @@ table_header <- function(
     ), collapse = " ")
   }
 
+  # event presence grid (see R/table_info_tools.R); not in the release notes,
+  # where table_header() is used inline in lists
+  presence_html <- if (!is.null(table) && events) {
+    table_presence_html(table_info, table)
+  } else {
+    ""
+  }
+
   glue::glue(
     '<div class="table-header-row">',
     '<div class="table-header-left">{left_html}</div>',
     '<div class="table-header-pills">{pills_html}</div>',
-    '</div>'
+    '</div>',
+    '{presence_html}'
   )
 }
 

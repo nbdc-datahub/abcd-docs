@@ -1,13 +1,6 @@
--   **Release Notes**
-    -   Added the 7.1 release notes pertaining to the 7.1 data release
-    -   Added the 7.0 release notes regarding a transverse diffusivity (TD) issue
+-   **General**
+    -   Updated the table overviews on the documentation pages by incorporating event based filtering in the tables
 -   **Non-Imaging**
-    -   Updated relevant content, see the 7.1 release notes
-    -   Physical Health: Added clarification note regarding Anthropometrics waist measure
+    -   Neurocognition: Added table that displays the timepoints for each NIH Toolbox task
 -   **Imaging**
-    -   Updated relevant content, see the 7.1 release notes
--   **ABCC**
-    -   Updated ABCC with the changes pertaining to 7.1 data release
--   **Substudies**
-    -   Updated relevant content, see the 7.1 release notes
-    
+    -   Removed page "Trial level behavioral performance during task-based fMRI" because it is out of date

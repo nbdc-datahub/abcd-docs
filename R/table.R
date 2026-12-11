@@ -82,6 +82,11 @@ css_styles <- tags$style(HTML(
     background: hsl(44, 70%, 90%);
     color: hsl(44, 45%, 30%);
   }
+  /* Linked Dataset renders as class source-linked dataset */
+  .source-linked {
+    background: hsl(270, 60%, 92%);
+    color: hsl(270, 35%, 35%);
+  }
   
   :root {
     --tooltip-color: rgb(8 81 156 / 90%);
@@ -476,15 +481,17 @@ render_table_info <- function(filter, remove_source = FALSE) {
     )
   }
   
+  table_id <- table_info_element_id()
+
   table_info_reactable <- table_info_domain |>
     select(
       table_label,
       table_name,
       source,
       sub_domain,
-      all_of(cols_vars),
       type,
-      all_of(cols_events)
+      all_of(cols_events),
+      all_of(cols_vars)
     ) |>
     reactable::reactable(
       columns = c(
@@ -665,15 +672,16 @@ render_table_info <- function(filter, remove_source = FALSE) {
           columns = c("table_name", "source", "sub_domain")
         ),
         reactable::colGroup(
-          name = "No. of variables",
-          columns = cols_vars,
+          name = "Events",
+          columns = c("type", cols_events),
           headerStyle = list(
             borderLeft = "1px solid #ccc"
           )
         ),
+        # variable counts sit last, after the event columns
         reactable::colGroup(
-          name = "Events",
-          columns = c("type", cols_events),
+          name = "No. of variables",
+          columns = cols_vars,
           headerStyle = list(
             borderLeft = "1px solid #ccc"
           )
@@ -687,10 +695,19 @@ render_table_info <- function(filter, remove_source = FALSE) {
       filterable = TRUE,
       resizable = TRUE,
       pagination = FALSE,
-      theme = abcd_reactable_theme()
+      theme = abcd_reactable_theme(),
+      elementId = table_id
     )
   
   table_info_reactable <- table_info_reactable |>
+    add_table_info_tools(
+      rows = table_info |>
+        dplyr::filter(
+          eval(rlang::parse_expr(filter))
+        ),
+      element_id = table_id,
+      study_events = table_info_study_events(table_info)
+    ) |>
     htmlwidgets::appendContent(
       p(
         HTML(
@@ -704,7 +721,7 @@ render_table_info <- function(filter, remove_source = FALSE) {
             \u0064\u0061\u0074\u0061\u002D\u0063\u0068\u0061\u0072\u0067\u0065=
             "\u0074\u0068\u0069\u0073\u0020\u0069\u0073\u0020\u0061\u0020\u0035\u002D\u0064\u006F\u006C\u006C\u0061\u0072\u0020\u0074\u0069\u0070">
             </i>
-            to view the number of variables and events of administration for the displayed tables. You can also sort by clicking on the column headings.</i>
+            to view the events of administration and number of variables for the displayed tables. You can also sort by clicking on the column headings.</i>
         </div>
         <script>
           tippy("#scroll_tip", {
@@ -753,17 +770,26 @@ abcd_reactable_theme <- function() {
 
 # create index tables ------------------------------------------------------------
 
-create_table_info <- function(filter, remove_source = FALSE) {
+# events: "annual" shows the screener (00S) and annual (A) events, plus static
+# tables; "midyear" shows the mid-year (M) events, for tables collected at any.
+create_table_info <- function(filter, remove_source = FALSE, events = c("annual", "midyear")) {
+  events <- match.arg(events)
+  event_cols_pattern <- if (events == "annual") "^\\d{2}[AS]$" else "^\\d{2}M$"
   path <- stringr::str_extract(getwd(), ".*?/content")
   table_info <- readr::read_csv(
     paste0(path, "/assets/tbl/documentation/table_info.csv"),
     show_col_types = FALSE 
   )
   
-  table_info_domain <- table_info |>
+  # tables with data at the events this table shows (static tables go with
+  # the annual table)
+  table_info_rows <- table_info |>
     dplyr::filter(
       eval(rlang::parse_expr(filter))
-    ) |>
+    )
+  table_info_rows <- table_info_rows_for(table_info_rows, events)
+
+  table_info_domain <- table_info_rows |>
     select(
       where(~ !all(is.na(.x))),
     ) |> 
@@ -797,7 +823,7 @@ create_table_info <- function(filter, remove_source = FALSE) {
   
   cols_events <- table_info_domain |>
     select(
-      matches("d{2}$|^\\d{2}[A]$")
+      matches(event_cols_pattern)
     ) |>
     names()
   
@@ -857,10 +883,13 @@ create_table_info <- function(filter, remove_source = FALSE) {
     )
   }
   
+  table_id <- table_info_element_id()
+
   table_info_reactable <- table_info_domain |>
     select(
       table_label,
       table_name,
+      domain,
       source,
       type,
       all_of(cols_events)
@@ -908,6 +937,10 @@ create_table_info <- function(filter, remove_source = FALSE) {
               )
               
             }
+          ),
+          domain = reactable::colDef(
+            name = "Domain",
+            width = 170
           ),
           type = reactable::colDef(
             name = "Type",
@@ -1037,7 +1070,7 @@ create_table_info <- function(filter, remove_source = FALSE) {
         ),
         reactable::colGroup(
           name = "",
-          columns = c("table_name", "source")
+          columns = c("table_name", "domain", "source")
         ),
         reactable::colGroup(
           name = "Events",
@@ -1055,10 +1088,18 @@ create_table_info <- function(filter, remove_source = FALSE) {
       filterable = TRUE,
       resizable = TRUE,
       pagination = FALSE,
-      theme = abcd_reactable_theme()
+      theme = abcd_reactable_theme(),
+      elementId = table_id
     )
   
   table_info_reactable <- table_info_reactable |>
+    add_table_info_tools(
+      rows = table_info_rows,
+      element_id = table_id,
+      domain_buttons = TRUE,
+      file_suffix = events,
+      study_events = table_info_study_events(table_info)
+    ) |>
     htmlwidgets::appendContent(
       p(
         HTML(
@@ -1196,15 +1237,17 @@ render_table_info_imaging <- function(filter, remove_source = FALSE) {
     )
   }
   
+  table_id <- table_info_element_id()
+
   table_info_reactable <- table_info_domain |>
     select(
       table_label,
       table_name,
       source,
       sub_domain,
-      all_of(cols_vars),
       type,
-      all_of(cols_events)
+      all_of(cols_events),
+      all_of(cols_vars)
     ) |>
     reactable::reactable(
       columns = c(
@@ -1377,15 +1420,16 @@ render_table_info_imaging <- function(filter, remove_source = FALSE) {
           columns = c("table_name", "source", "sub_domain")
         ),
         reactable::colGroup(
-          name = "No. of variables",
-          columns = cols_vars,
+          name = "Events",
+          columns = c("type", cols_events),
           headerStyle = list(
             borderLeft = "1px solid #ccc"
           )
         ),
+        # variable counts sit last, after the event columns
         reactable::colGroup(
-          name = "Events",
-          columns = c("type", cols_events),
+          name = "No. of variables",
+          columns = cols_vars,
           headerStyle = list(
             borderLeft = "1px solid #ccc"
           )
@@ -1399,10 +1443,18 @@ render_table_info_imaging <- function(filter, remove_source = FALSE) {
       filterable = TRUE,
       resizable = TRUE,
       pagination = FALSE,
-      theme = abcd_reactable_theme()
+      theme = abcd_reactable_theme(),
+      elementId = table_id
     )
   
   table_info_reactable <- table_info_reactable |>
+    add_table_info_tools(
+      rows = table_info |>
+        dplyr::filter(
+          eval(rlang::parse_expr(filter))
+        ),
+      element_id = table_id
+    ) |>
     htmlwidgets::appendContent(
       p(
         HTML(
@@ -1416,7 +1468,7 @@ render_table_info_imaging <- function(filter, remove_source = FALSE) {
             \u0064\u0061\u0074\u0061\u002D\u0063\u0068\u0061\u0072\u0067\u0065=
             "\u0074\u0068\u0069\u0073\u0020\u0069\u0073\u0020\u0061\u0020\u0035\u002D\u0064\u006F\u006C\u006C\u0061\u0072\u0020\u0074\u0069\u0070">
             </i>
-            to view the number of variables and events of administration for the displayed tables. You can also sort by clicking on the column headings.</i>
+            to view the events of administration and number of variables for the displayed tables. You can also sort by clicking on the column headings.</i>
         </div>
         <script>
           tippy("#scroll_tip", {
@@ -1431,7 +1483,16 @@ render_table_info_imaging <- function(filter, remove_source = FALSE) {
       )
     )
   
-  htmltools::browsable(tagList(css_styles, table_info_reactable))
+  # timeline for all the tables on the page, above the table
+  page_presence <- htmltools::HTML(table_group_presence_html(
+    table_info,
+    table_info |> dplyr::filter(eval(rlang::parse_expr(filter))),
+    id = paste0("page-", table_id),
+    subject = "table on this page",
+    title = "Data available at (all tables on this page)"
+  ))
+
+  htmltools::browsable(tagList(css_styles, page_presence, table_info_reactable))
 }
 
 # create release note tables--------------------------------------

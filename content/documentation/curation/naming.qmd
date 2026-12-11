@@ -9,6 +9,7 @@ order: 3
 
 source("../../../R/setup.R")
 source("../../../R/table.R")
+source("../../../R/table_info_tools.R")
 
 glossary <- readr::read_csv(
   "../../assets/tbl/documentation/curation/glossary.csv"
@@ -69,6 +70,12 @@ render_glossary(
 )
 ```
 :::
+
+```{r}
+#| output: asis
+# text lives in R/table_info_tools.R (shared with the table hovers)
+table_info_source_callout()
+```
 
 ### Table {#sec-table}
 

@@ -192,11 +192,18 @@ There may be aberrant data in the task with reaction times (RTs). We recommend t
 
 **Modifications since initial administration**: Remote assessments in the starting at ses-02A completed a Flanker task using the *Inquisit* system from [Millisecond](https://www.millisecond.com/). This task was designed to mimic the NIH Toolbox Flanker task as closely as possible. We encourage users to consider this change in their analyses. 
 
-**Notes and special considerations:** In the 2-year follow-up, five of the seven NIH Toolbox tasks were administered. The Dimensional Change Card Sort was administered in the baseline and 6-year follow-up only, and List Sorting Working Memory was administered in the baseline and 4-year follow-up assessments. Because of this, the NIH Toolbox Fluid and Total Composite Scores could not be calculated for follow-up assessments.
+**Notes and special considerations:** The tasks were not administered at each timepoint, and the following table displays the timepoints for each task. As a result, the Fluid Composite Score can be calculated at baseline and the 6- and 8-year follow-ups, the Crystallized Composite Score can be calculated at baseline and the 2-, 4-, and 6-year follow-ups but not at the 8-year follow-up, and the Total Composite Score can be calculated only at baseline and the 6-year follow-up. 
 
 For longitudinal analyses, we recommend using either *uncorrected Scaled Scores* or raw scores.
 
 In cases with remote administration of Picture Vocabulary, the Crystallized Cognition Composite Score cannot be calculated.
+
+```{r}
+render_table_with_icons(
+  csv = "../../assets/tbl/documentation/non_imaging/nihtoolbox.csv",
+)
+
+```
 
 ::: {.callout-caution collapse="true" title="Release notes: `nc_y_nihtb`"}
 **7.0** 

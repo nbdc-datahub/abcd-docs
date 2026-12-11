@@ -4,6 +4,22 @@ order: 3
 ---
 
 
+# 7.1.1
+<span style="font-size: 0.85em; color: gray;">
+**Date:** 2026-12-11<br>
+**URL:** [https://docs.abcdstudy.org/v/7_1_1](https://docs.abcdstudy.org/v/7_1_1)
+</span>
+
+-   **General**
+    -   Updated the table overviews on the documentation pages by incorporating event based filtering in the tables
+-   **Non-Imaging**
+    -   Neurocognition: Added table that displays the timepoints for each NIH Toolbox task
+-   **Imaging**
+    -   Removed page "Trial level behavioral performance during task-based fMRI" because it is out of date
+
+
+
+
 # 7.1.0
 <span style="font-size: 0.85em; color: gray;">
 **Date:** 2026-11-11<br>
