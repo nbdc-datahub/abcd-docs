@@ -1,0 +1,368 @@
+.ti-download {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0.25rem;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+.ti-download .ti-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.ti-download .ti-release {
+  background: #e7eef7;
+  color: #145090;
+  border-radius: 10px;
+  padding: 0 0.5rem;
+  font-weight: 600;
+}
+.ti-download .ti-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #145090;
+  background: #fff;
+  color: #145090;
+  border-radius: 4px;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ti-download .ti-download-btn:hover,
+.ti-download .ti-download-btn:focus-visible {
+  background: #145090;
+  color: #fff;
+}
+.ti-download .ti-download-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* filter buttons above the table */
+.ti-filters {
+  margin: 0 0 0.6rem;
+  font-size: 0.8rem;
+}
+.ti-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+.ti-filter-row {
+  flex-wrap: nowrap;
+  align-items: baseline;
+}
+.ti-filter-row > .ti-filter-label,
+.ti-filter-row > .ti-match,
+.ti-filter-row > .ti-filter-btn {
+  flex: none;
+}
+/* the buttons wrap inside their own block, lined up under the first one */
+.ti-filter-btns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.ti-filter-label {
+  font-weight: 600;
+  min-width: 4.5rem;
+}
+.ti-filter-btn {
+  border: 1px solid #b8c7da;
+  background: #fff;
+  color: #145090;
+  border-radius: 14px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+/* events with no tables on this page: shown so every page lists the same
+   timepoints, but muted */
+.ti-filter-btn.ti-filter-empty:not([aria-pressed="true"]) {
+  opacity: 0.45;
+  border-style: dotted;
+}
+/* mid-year (M) events get a slightly different unselected shade from annual (A) */
+.ti-filter-row[data-filter-col="ti_events"] .ti-filter-btn[data-value$="M"] {
+  background: #e7eef7;
+  border-color: #9fb4cf;
+}
+.ti-filter-row[data-filter-col="ti_events"] .ti-filter-btn[data-value$="M"][aria-pressed="true"] {
+  background: #145090;
+  border-color: #145090;
+}
+.ti-filter-btn:hover {
+  border-color: #145090;
+}
+.ti-filter-btn[aria-pressed="true"] {
+  background: #145090;
+  border-color: #145090;
+  color: #fff;
+}
+.ti-filter-clear {
+  border: 0;
+  background: none;
+  color: #6c757d;
+  text-decoration: underline;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+.ti-filter-hint {
+  color: #6c757d;
+  font-size: 0.75rem;
+}
+
+/* live totals in the headers */
+.ti-hcount {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #145090;
+  background: #e7eef7;
+  border-radius: 8px;
+  padding: 0 0.35rem;
+}
+
+/* scrollbar with arrows above the table */
+.ti-scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.35rem;
+}
+.ti-scroll[hidden] {
+  display: none;
+}
+.ti-scroll-track {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 10px;
+  border-radius: 5px;
+  background: #e7eef7;
+  cursor: pointer;
+}
+.ti-scroll-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 5px;
+  background: #5b7fae;
+  cursor: grab;
+  touch-action: none;
+}
+.ti-scroll-thumb:hover,
+.ti-scroll-thumb.dragging {
+  background: #145090;
+}
+.ti-scroll-thumb.dragging {
+  cursor: grabbing;
+}
+.ti-scroll-btn {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #b8c7da;
+  border-radius: 50%;
+  background: #fff;
+  color: #145090;
+  font-size: 0.7rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ti-scroll-btn:hover:not(:disabled) {
+  background: #145090;
+  border-color: #145090;
+  color: #fff;
+}
+.ti-scroll-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.ti-scroll-label {
+  flex: none;
+  font-size: 0.75rem;
+  color: #6c757d;
+}
+@media (max-width: 575px) {
+  .ti-scroll-label {
+    display: none;
+  }
+}
+
+/* "Youth" / "Parent" source labels carry the source explanation on hover */
+.ti-source-tip {
+  cursor: help;
+}
+.ti-source-tip:focus-visible {
+  outline: 2px solid #145090;
+  outline-offset: 1px;
+}
+
+/* Any / All switch on the event buttons */
+.ti-match {
+  display: inline-flex;
+  margin-right: 0.35rem;
+  border: 1px solid #145090;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ti-match-btn {
+  border: 0;
+  background: #fff;
+  color: #145090;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  cursor: pointer;
+}
+.ti-match-btn + .ti-match-btn {
+  border-left: 1px solid #145090;
+}
+.ti-match-btn[aria-pressed="true"] {
+  background: #145090;
+  color: #fff;
+}
+
+/* domain x event matrix above the overview table */
+.ti-matrix {
+  margin: 0.25rem 0 1rem;
+  font-size: 0.78rem;
+}
+.ti-matrix-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.2rem;
+}
+.ti-matrix-title {
+  font-weight: 600;
+}
+.ti-matrix-clear {
+  border: 1px solid #b8c7da;
+  background: #fff;
+  color: #145090;
+  border-radius: 14px;
+  padding: 0.05rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ti-matrix-clear:hover {
+  background: #e7eef7;
+}
+.ti-matrix-help {
+  color: #6c757d;
+  font-size: 0.74rem;
+  margin-bottom: 0.45rem;
+}
+.ti-matrix-grid {
+  display: grid;
+  gap: 2px;
+  align-items: stretch;
+  overflow-x: auto;
+}
+.ti-matrix-col,
+.ti-matrix-row {
+  border: 0;
+  background: none;
+  padding: 0.2rem 0.35rem;
+  font: inherit;
+  color: #333;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.ti-matrix-col {
+  font-weight: 600;
+  text-align: center;
+}
+.ti-matrix-row {
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+.ti-matrix-col:hover,
+.ti-matrix-row:hover {
+  background: #e7eef7;
+}
+.ti-matrix-col.sel,
+.ti-matrix-row.sel {
+  background: #145090;
+  color: #fff;
+}
+.ti-matrix-total-h,
+.ti-matrix-total {
+  padding: 0.2rem 0.35rem;
+  color: #6c757d;
+  text-align: center;
+  font-size: 0.72rem;
+}
+.ti-matrix-total-h {
+  font-weight: 600;
+}
+.ti-matrix-cell {
+  min-height: 24px;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline-offset: -2px;
+}
+.ti-matrix-cell.zero {
+  background: #f4f6f9;
+  color: #b6bfcc;
+  cursor: default;
+}
+.ti-matrix-cell:not(.zero):hover,
+.ti-matrix-cell:focus-visible {
+  outline: 2px solid #f0b400;
+}
+.ti-matrix-cell.dim {
+  opacity: 0.28;
+}
+.ti-matrix-cell.pick {
+  outline: 3px solid #f0b400;
+}
+.ti-matrix-legend {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  color: #6c757d;
+  font-size: 0.72rem;
+}
+.ti-matrix-ramp {
+  width: 60px;
+  height: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #dbe5f1, #145090);
+}
+
+/* Static (no event) button and matrix column, set slightly apart from events */
+.ti-filter-btn[data-value="static"] {
+  margin-right: 0.5rem;
+  border-style: dashed;
+}
+.ti-filter-btn[data-value="static"][aria-pressed="true"] {
+  border-style: solid;
+}
+.ti-matrix-static {
+  font-style: italic;
+}
